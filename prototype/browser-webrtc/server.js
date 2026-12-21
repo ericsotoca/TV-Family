@@ -86,11 +86,18 @@ wss.on("connection", (socket) => {
     if (!socket.room) {
       send(socket, { type: "error", message: "Rejoignez d'abord un salon." }); return;
     }
-    const allowed = new Set(["call-request", "accepted", "rejected", "offer", "answer", "ice", "hangup"]);
-    if (!allowed.has(message.type)) {
-      send(socket, { type: "error", message: "Type de message interdit." }); return;
+    const allowedByRole = {
+      caller: new Set(["call-request", "offer", "ice", "hangup"]),
+      tv: new Set(["accepted", "rejected", "answer", "ice", "hangup"])
+    };
+    if (!allowedByRole[socket.role]?.has(message.type)) {
+      send(socket, { type: "error", message: "Message non autorisé pour ce rôle." }); return;
     }
-    for (const peer of rooms.get(socket.room) || []) {
+    const members = rooms.get(socket.room) || new Set();
+    if (members.size !== 2) {
+      send(socket, { type: "error", message: "L'autre appareil n'est pas connecté." }); return;
+    }
+    for (const peer of members) {
       if (peer !== socket) send(peer, { type: message.type, data: message.data || null });
     }
   });
