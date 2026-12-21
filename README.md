@@ -42,6 +42,8 @@ These are investigation directions, not final architecture decisions.
 - [Vision](docs/VISION.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Architecture investigation](docs/ARCHITECTURE.md)
+- [Technical specification — MVP proposal](docs/TECHNICAL_SPEC.md)
+- [Threat model](docs/THREAT_MODEL.md)
 - [Device compatibility](docs/COMPATIBILITY.md)
 - [Privacy and security principles](docs/PRIVACY.md)
 - [Contributing](CONTRIBUTING.md)
