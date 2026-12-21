@@ -175,8 +175,10 @@ $("accept").addEventListener("click", async () => {
   state.accepted = true;
   $("incoming").hidden = true;
   callStatus("Appel accepté. Autorisation caméra et micro…");
-  send("accepted");
+  // Prepare the receiver after the human accepts, then notify the caller.
+  // This prevents an offer arriving before the TV peer connection exists.
   await startAcceptedCall(false);
+  if (state.pc) send("accepted");
 });
 $("reject").addEventListener("click", () => { send("rejected"); resetCall("Appel refusé."); });
 $("hangup").addEventListener("click", () => { send("hangup"); resetCall("Vous avez raccroché."); });
