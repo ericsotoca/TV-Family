@@ -1,0 +1,9 @@
+{
+  "name": "tv-family-browser-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-only proof of concept for consent-first TV Family calls",
+  "scripts": { "start": "node server.js", "check": "node --check server.js && node --check public/app.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
