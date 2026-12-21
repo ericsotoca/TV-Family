@@ -78,6 +78,18 @@ test("rooms enforce two distinct roles and relay call signalling", async () => {
   assert.deepEqual(await join(caller, "TEST1234", "caller"), { type: "joined", role: "caller", peers: 1 });
   assert.deepEqual(await tvPeerJoined, { type: "peer-joined", role: "caller" });
 
+  const callerRoleError = receive(caller);
+  caller.send(JSON.stringify({ type: "accepted" }));
+  assert.deepEqual(await callerRoleError, {
+    type: "error", message: "Message non autorisé pour ce rôle."
+  });
+
+  const tvRoleError = receive(tv);
+  tv.send(JSON.stringify({ type: "call-request" }));
+  assert.deepEqual(await tvRoleError, {
+    type: "error", message: "Message non autorisé pour ce rôle."
+  });
+
   const incomingCall = receive(tv);
   caller.send(JSON.stringify({ type: "call-request" }));
   assert.deepEqual(await incomingCall, { type: "call-request", data: null });
