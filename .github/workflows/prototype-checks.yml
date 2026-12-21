@@ -1,0 +1,25 @@
+name: Prototype checks
+
+on:
+  push:
+    paths:
+      - "prototype/browser-webrtc/**"
+      - ".github/workflows/prototype-checks.yml"
+  pull_request:
+    paths:
+      - "prototype/browser-webrtc/**"
+      - ".github/workflows/prototype-checks.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototype/browser-webrtc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --ignore-scripts
+      - run: npm run check
