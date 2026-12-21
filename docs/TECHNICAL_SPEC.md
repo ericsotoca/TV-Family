@@ -135,7 +135,24 @@ Before calling the MVP usable:
 - Verify revoked devices cannot reconnect.
 - Record browser, OS, firmware, camera, and network details.
 
-## 11. Decisions still open
+## 11. Platform constraints to validate
+
+- Android's camera and microphone access is subject to runtime permissions and foreground-service restrictions. In particular, starting a foreground service while the app is in the background does not grant camera or microphone access on Android 11+; the app must be designed around a user-visible foreground accept flow.
+- Android USB host support is a platform capability, not a guarantee that a specific TV, firmware, USB port, or webcam combination will work. Hardware validation is mandatory.
+- For a browser caller, media capture uses browser permission APIs and WebRTC peer connections. A secure origin (HTTPS) and explicit user permission are required in normal web deployments.
+- STUN/TURN configuration is part of ICE connectivity. TURN may relay all media traffic and therefore has real bandwidth and operating costs.
+
+## 12. Reference material
+
+- [Android foreground services and camera/microphone restrictions](https://developer.android.com/about/versions/11/privacy/foreground-services)
+- [Android USB host and accessory overview](https://developer.android.com/develop/connectivity/usb)
+- [MDN: WebRTC signalling and video calling](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling)
+- [MDN: WebRTC connectivity, STUN and TURN](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Connectivity)
+- [MDN: getUserMedia permissions](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
+
+These references describe platform APIs and general behaviour; they do not prove compatibility for any specific television or set-top box.
+
+## 13. Decisions still open
 
 - Android TV application framework and minimum supported API level.
 - Signalling implementation and hosting model.
