@@ -4,7 +4,7 @@
 
 TV Family aims to make video calls simple and accessible for older adults and anyone who finds smartphones or computers difficult to use. A relative calls from a phone or web browser; the person at home answers using the TV remote.
 
-> Project status: early discovery and feasibility stage. No production-ready application exists yet.
+> Project status: early feasibility. A browser-to-browser WebRTC prototype is available for local testing; no Android TV application or production-ready service exists yet.
 
 ## The idea
 
