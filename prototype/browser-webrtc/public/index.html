@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>TV Family — prototype local</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">TV FAMILY · PROTOTYPE TECHNIQUE</p>
+      <h1>Un appel vidéo, simplement.</h1>
+      <p class="intro">Prototype local de validation. Aucun compte, aucun enregistrement, aucun service tiers.</p>
+    </header>
+    <section class="setup panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">1. Rejoindre le salon familial</h2>
+      <label for="room">Code du salon</label>
+      <div class="join-row">
+        <input id="room" value="FAMILLE1" maxlength="12" autocomplete="off" spellcheck="false">
+        <button id="join" class="primary">Rejoindre</button>
+      </div>
+      <div class="role-row">
+        <label><input type="radio" name="role" value="tv" checked> Télévision</label>
+        <label><input type="radio" name="role" value="caller"> Proche (téléphone / ordinateur)</label>
+      </div>
+      <p id="connection" class="status" role="status" aria-live="polite">Non connecté.</p>
+    </section>
+    <section class="call panel" aria-labelledby="call-title">
+      <h2 id="call-title">2. Appel</h2>
+      <div id="incoming" class="incoming" hidden>
+        <p class="incoming-title">Quelqu'un souhaite vous appeler.</p>
+        <p>La caméra et le micro restent éteints tant que vous n'avez pas accepté.</p>
+        <div class="actions">
+          <button id="accept" class="primary large">Accepter l'appel</button>
+          <button id="reject" class="secondary large">Refuser</button>
+        </div>
+      </div>
+      <div id="outgoing" hidden><p>En attente de l'acceptation sur la télévision…</p></div>
+      <p id="call-status" class="status" role="status" aria-live="polite">Aucun appel en cours.</p>
+      <div class="videos">
+        <figure><video id="remote" autoplay playsinline></video><figcaption>Votre proche</figcaption></figure>
+        <figure><video id="local" autoplay muted playsinline></video><figcaption>Votre caméra</figcaption></figure>
+      </div>
+      <div class="actions call-actions">
+        <button id="call" class="primary" disabled>Appeler</button>
+        <button id="mute" class="secondary" disabled>Couper le micro</button>
+        <button id="camera" class="secondary" disabled>Couper la caméra</button>
+        <button id="hangup" class="danger" disabled>Raccrocher</button>
+      </div>
+    </section>
+    <section class="notice panel">
+      <h2>À savoir</h2>
+      <ul>
+        <li>La capture audio/vidéo ne démarre qu'après la demande d'appel et l'acceptation côté télévision.</li>
+        <li>Le navigateur demandera ensuite l'autorisation d'utiliser caméra et micro.</li>
+        <li>Ce prototype est prévu pour un test sur un seul ordinateur en local. L'accès caméra depuis un autre appareil nécessite HTTPS.</li>
+        <li>La signalisation n'est pas authentifiée et aucun serveur TURN n'est fourni : ne pas exposer ce prototype sur Internet.</li>
+      </ul>
+    </section>
+    <footer>Prototype expérimental — pas destiné à un usage réel ou à des personnes vulnérables.</footer>
+  </main>
+</body>
+</html>

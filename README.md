@@ -4,7 +4,7 @@
 
 TV Family aims to make video calls simple and accessible for older adults and anyone who finds smartphones or computers difficult to use. A relative calls from a phone or web browser; the person at home answers using the TV remote.
 
-> Project status: early discovery and feasibility stage. No production-ready application exists yet.
+> Project status: early feasibility. A browser-to-browser WebRTC prototype is available for local testing; no Android TV application or production-ready service exists yet.
 
 ## The idea
 
@@ -36,6 +36,10 @@ A universal TV app is not realistic as a first step. The initial feasibility tar
 - USB UVC cameras and microphones only where the target hardware and operating system support them.
 
 These are investigation directions, not final architecture decisions.
+
+## First browser proof of concept
+
+A local browser-to-browser WebRTC prototype is available in [prototype/browser-webrtc](prototype/browser-webrtc/README.md). It exercises the call invitation and explicit TV acceptance flow before media capture. It is a development-only experiment, not a secure or production-ready service; see its test plan and limitations before running it.
 
 ## Documentation
 
