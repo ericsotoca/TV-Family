@@ -37,6 +37,10 @@ A universal TV app is not realistic as a first step. The initial feasibility tar
 
 These are investigation directions, not final architecture decisions.
 
+## First browser proof of concept
+
+A local browser-to-browser WebRTC prototype is available in [prototype/browser-webrtc](prototype/browser-webrtc/README.md). It exercises the call invitation and explicit TV acceptance flow before media capture. It is a development-only experiment, not a secure or production-ready service; see its test plan and limitations before running it.
+
 ## Documentation
 
 - [Vision](docs/VISION.md)
